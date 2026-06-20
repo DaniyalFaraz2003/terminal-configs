@@ -1,0 +1,106 @@
+# ─── starship.toml ────────────────────────────────────────────────────────────
+# Catppuccin Mocha · requires a Nerd Font (JetBrains Mono NF recommended)
+# ──────────────────────────────────────────────────────────────────────────────
+
+format = "$username$directory$git_branch$git_status$python$nodejs$rust$character"
+
+add_newline = false
+
+# ─── username ─────────────────────────────────────────────────────────────────
+[username]
+show_always = true
+format      = "[󰀄 $user]($style) "
+style_user  = "bold fg:#cba6f7"
+style_root  = "bold fg:#f38ba8"
+
+# ─── directory ────────────────────────────────────────────────────────────────
+[directory]
+truncation_length = 3
+truncate_to_repo  = true
+home_symbol       = "~"
+format            = "[in](fg:#fafafa) [󰉋 $path]($style) "
+style             = "fg:#89dceb"
+read_only         = " 󰌾"
+read_only_style   = "fg:#f38ba8"
+
+[directory.substitutions]
+"Documents" = "󰈙 docs"
+"Downloads" = " dl"
+"Music"     = "󰝚 music"
+"Pictures"  = " pics"
+"Projects"  = "󰲋 proj"
+"Desktop"   = " desk"
+
+# ─── git branch ───────────────────────────────────────────────────────────────
+[git_branch]
+format = "[on](fg:#fafafa) [󰊢 $branch]($style) "
+style  = "bold fg:#a6e3a1"
+symbol = ""
+truncation_length = 24
+truncation_symbol = "…"
+
+# ─── git status ───────────────────────────────────────────────────────────────
+[git_status]
+format     = "([\\[](fg:#313244)[$all_status$ahead_behind](fg:#585b70)[\\]](fg:#313244) )"
+conflicted = "[=](bold fg:#f38ba8)"
+ahead      = "[⇡$count](fg:#fab387)"
+behind     = "[⇣$count](fg:#fab387)"
+diverged   = "[⇕⇡$ahead_count⇣$behind_count](fg:#f38ba8)"
+untracked  = "[?$count](fg:#6c7086)"
+stashed    = "[*](fg:#6c7086)"
+modified   = "[~$count](fg:#f38ba8)"
+staged     = "[+$count](fg:#a6e3a1)"
+renamed    = "[»$count](fg:#89dceb)"
+deleted    = "[-$count](fg:#f38ba8)"
+
+# ─── python ───────────────────────────────────────────────────────────────────
+[python]
+format         = "[via](fg:#fafafa) [󰌠 ${version}]($style)([  $virtualenv](fg:#94e2d5)) "
+style          = "fg:#f9e2af"
+detect_files   = ["requirements.txt", "pyproject.toml", ".python-version", "Pipfile", "setup.py", "setup.cfg"]
+detect_folders = [".venv", "venv"]
+version_format = "${raw}"
+
+# ─── node ─────────────────────────────────────────────────────────────────────
+[nodejs]
+format         = "[via](fg:#fafafa) [󰎙 $version]($style) "
+style          = "fg:#a6e3a1"
+version_format = "v${raw}"
+detect_files   = ["package.json", ".nvmrc", ".node-version"]
+detect_folders = ["node_modules"]
+
+# ─── rust ─────────────────────────────────────────────────────────────────────
+[rust]
+format = "[via](fg:#fafafa) [󱘗 $version]($style) "
+style  = "fg:#fab387"
+detect_files   = ["Cargo.toml", "Cargo.lock"]
+
+# ─── golang ───────────────────────────────────────────────────────────────────
+[golang]
+format = "[via](fg:#fafafa) [󰟓 $version]($style) "
+style  = "fg:#89dceb"
+
+# ─── docker ───────────────────────────────────────────────────────────────────
+[docker_context]
+format = "[via](fg:#fafafa) [ $context]($style) "
+style  = "fg:#89b4fa"
+only_with_files = true
+
+# ─── prompt character ─────────────────────────────────────────────────────────
+[character]
+success_symbol = "[❯](bold fg:#fafafa)"
+error_symbol   = "[❯](bold fg:#f38ba8)"
+vimcmd_symbol  = "[❮](bold fg:#fafafa)"
+
+# ─── silence the noise ────────────────────────────────────────────────────────
+[cmd_duration]
+disabled = true
+
+[package]
+disabled = true
+
+[time]
+disabled = true
+
+[git_metrics]
+disabled = true
